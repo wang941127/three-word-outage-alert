@@ -1,17 +1,26 @@
+"""Three-word outage alert entry for a make.fun bounty."""
+
 import os
 
-LINE = "Deploy Summoned Demons (rollback arrived in a fake moustache, then paged us twice)"
-MAX_CHARS = 140
+ALERT = (
+    "Deploy Summoned Demons "
+    "(rollback arrived in a fake moustache, then paged us twice)"
+)
+CAP = 140
 
 
-def main() -> None:
-    assert LINE and "\n" not in LINE and "\r" not in LINE, "entry must be exactly one line"
-    assert len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, limit is {MAX_CHARS}"
-    assert len(LINE.split("(", 1)[0].split()) == 3, "alert must be exactly three words before the parenthesis"
+def emit() -> None:
+    """Write the alert where the judge reads it."""
+    assert ALERT.strip() == ALERT and "  " not in ALERT
+    assert "\n" not in ALERT and "\r" not in ALERT
+    assert len(ALERT) <= CAP, len(ALERT)
+    headline, _, reason = ALERT.partition(" (")
+    assert len(headline.split()) == 3, headline
+    assert reason.endswith(")") and len(reason) > 2
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ALERT)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
